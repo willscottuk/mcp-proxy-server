@@ -79,7 +79,7 @@ const TransportConfigStdioSchema = z.object({
     name: z.string().optional(),
     command: z.string().min(1),
     args: z.array(z.string()).optional(),
-    env: z.record(z.string()).optional(),
+    env: z.record(z.string(), z.string()).optional(),
     active: z.boolean().optional(),
     installDirectory: z.string().optional(),
     installCommands: z.array(z.string()).optional(),
@@ -122,7 +122,7 @@ const ProxySettingsSchema = z.object({
 }).optional();
 
 const ConfigSchema = z.object({
-    mcpServers: z.record(TransportConfigSchema),
+    mcpServers: z.record(z.string(), TransportConfigSchema),
     proxy: ProxySettingsSchema,
     serverToolnameSeparator: z.string().optional(),
 });

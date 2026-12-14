@@ -112,7 +112,7 @@ RUN if echo "$BUILD_FROM" | grep -q "home-assistant"; then \
     echo "Standalone build: Skipping rootfs copy."; \
   fi
 
-RUN npm install
+RUN npm ci
 RUN npm run build
 
 # --- Environment Variables ---
